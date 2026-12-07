@@ -71,7 +71,7 @@ export function ClubClient({
           {uri ? (
             <>
               <QRCodeSVG
-                value={uri}
+                value={web ?? uri}
                 size={180}
                 bgColor="#fffaf0"
                 fgColor="#171310"

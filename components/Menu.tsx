@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 import {
   CATEGORIES,
@@ -112,21 +113,31 @@ export function Menu() {
       </div>
 
       {selected ? (
-        <ItemSheet
-          item={selected}
-          onClose={() => setSelected(null)}
-          onAdded={() => {
-            setSelected(null);
-            setToast(t("item.added"));
-          }}
-        />
+        <Portal>
+          <ItemSheet
+            item={selected}
+            onClose={() => setSelected(null)}
+            onAdded={() => {
+              setSelected(null);
+              setToast(t("item.added"));
+            }}
+          />
+        </Portal>
       ) : null}
 
-      <div className={`toast ${toast ? "is-visible" : ""}`} role="status">
-        {toast}
-      </div>
+      <Portal>
+        <div className={`toast ${toast ? "is-visible" : ""}`} role="status">
+          {toast}
+        </div>
+      </Portal>
     </>
   );
+}
+
+function Portal({ children }: { children: ReactNode }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  return mounted ? createPortal(children, document.body) : null;
 }
 
 function ItemSheet({

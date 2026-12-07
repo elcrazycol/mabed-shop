@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
   const lang = await getLang();
-  return { title: t(lang, "club.title") };
+  return { title: t(lang, "nav.club") };
 }
 
 export default async function ClubPage() {
@@ -22,7 +22,9 @@ export default async function ClubPage() {
       activeMandates(),
     ]);
     links = created;
-    members = mandates.length;
+    members = mandates.filter((mandate) =>
+      mandate.memo.toLowerCase().includes("food courty"),
+    ).length;
   } catch (error) {
     console.warn("[club] unavailable:", error);
   }
