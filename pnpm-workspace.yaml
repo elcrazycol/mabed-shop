@@ -1,0 +1,10 @@
+# Next 16.5 is new; the local supply-chain policy waits a day before installs.
+minimumReleaseAge: 0
+
+allowBuilds:
+  protobufjs: true
+
+# CosmJS 0.39 calls bech32.decode(..., Infinity), which @scure/base >= 2.2
+# rejects. Pin the last compatible release until CosmJS fixes the call.
+overrides:
+  "@scure/base": 2.0.0
