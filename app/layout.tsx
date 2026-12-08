@@ -53,7 +53,7 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} className={`${display.variable} ${body.variable}`}>
-      <body>
+      <body suppressHydrationWarning>
         <Providers lang={lang}>
           <Header />
           <CartDrawer />
