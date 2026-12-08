@@ -20,7 +20,7 @@ import {
   transfer,
   type MabedContext,
   type MabedQueries,
-} from "@mabed/sdk";
+} from "mabed-sdk";
 
 import { config, webhookPath } from "./config";
 import { CLUB } from "./menu";

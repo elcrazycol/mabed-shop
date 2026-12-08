@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import {
   parseWebhookEvent,
   verifyWebhookSignature,
-} from "@mabed/sdk";
+} from "mabed-sdk";
 
 import { ensureWebhook } from "@/lib/chain";
 import { config } from "@/lib/config";

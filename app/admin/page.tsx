@@ -1,4 +1,4 @@
-import { connectIndexer } from "@mabed/sdk";
+import { connectIndexer } from "mabed-sdk";
 
 import { AdminClient } from "@/components/AdminClient";
 import { activeMandates, ensureWebhook, mandateCharges } from "@/lib/chain";

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { connectIndexer } from "@mabed/sdk";
+import { connectIndexer } from "mabed-sdk";
 
 import { ensureWebhook } from "@/lib/chain";
 import { config } from "@/lib/config";

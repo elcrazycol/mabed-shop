@@ -28,13 +28,13 @@ refunds, and a subscription club that charges through an on-chain mandate.
 ## Stack
 
 - Next.js 16 (App Router, Turbopack), React 19, TypeScript.
-- `@mabed/sdk` for chain calls; CosmJS under the hood.
+- `mabed-sdk` for chain calls; CosmJS under the hood.
 - `node:sqlite` (Node 24) for orders, events, settings and webhook receipts.
 - Plain CSS with a small design-token layer. Interactivity is client-side where
   it needs to be; every page is server-rendered first.
 
 ```
-Browser ── HTTP ──> Next.js route handlers ──> @mabed/sdk ──> Mabed RPC
+Browser ── HTTP ──> Next.js route handlers ──> mabed-sdk ──> Mabed RPC
    │                        │
    │                        ├── node:sqlite (orders, events, settings)
    │                        └── indexer (register webhook, read deliveries)
