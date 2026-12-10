@@ -1,6 +1,6 @@
 # FOOD COURTY — Mabed demo shop
 
-A working food-delivery storefront built on [Mabed](https://github.com/mabed) payments. It is the
+A working food-delivery storefront built on [Mabed](https://github.com/elcrazycol/mabed) payments. It is the
 reference integration for merchants: instant checkout invoices, signed webhooks,
 refunds, and a subscription club that charges through an on-chain mandate.
 
